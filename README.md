@@ -1,1 +1,1 @@
-Completed task 6 - First Class
+Completed task 6 and 7 - First Class, building a constructor
