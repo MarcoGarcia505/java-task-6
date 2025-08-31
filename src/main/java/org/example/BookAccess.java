@@ -2,6 +2,19 @@ package org.example;
 
 public class BookAccess {
 
+    // 2. Agrega un metodo in BookAccess el cual compara si 2 libros son iguales.
+    public static String compareBook(Book book1, Book book2) {
+        if (book1.getTitle().equalsIgnoreCase(book2.getTitle())) {
+            if (book1.getAuthor().equalsIgnoreCase(book2.getAuthor())) {
+                if (book1.getPrice() == book2.getPrice()) {
+                    return "These books are the same";
+                }
+            }
+        }
+
+        return "These books are not the same";
+    }
+
     private static void comparePrices(Book book1, Book book2) {
         float book1Price = book1.getPrice();
         float book2Price = book2.getPrice();
@@ -18,11 +31,9 @@ public class BookAccess {
         System.out.println(priceCmp);
     }
 
-    public static void main(String s[]) {
-        Book book1 = new Book();
-        book1.setTitle("Atomic Habits");
-        book1.setAuthor("James Clear");
-        book1.setPrice(30.00f);
+    public static void main(String s[]) throws CloneNotSupportedException {
+
+        Book book1 = new Book("Atomic Habits", "James Clear", 30.00f);
 
         Book book2 = new Book();
         book2.setTitle("Sapiens");
@@ -33,7 +44,13 @@ public class BookAccess {
         System.out.println(book1);
         System.out.println("The second book object is ");
         System.out.println(book2);
-        comparePrices(book1, book2);
+
+        Book book3 = (Book)(book1.clone());
+        System.out.println("The third book cloned object is ");
+        System.out.println(book3);
+
+        String compareBooks = BookAccess.compareBook(book1, book2);
+        System.out.println("\n" + compareBooks);
 
     }
 }
